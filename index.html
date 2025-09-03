@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Green Technology Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 36px;
+    }
+
+    p {
+      color: #7f8c8d;
+    }
+
+    .overview {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 30%;
+    }
+
+    .card h3 {
+      color: #16a085;
+    }
+
+    .charts {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .chart-container {
+      width: 48%;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    canvas {
+      width: 100%;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Green Technology Dashboard</h1>
+      <p>Monitor your environmental impact with real-time metrics and charts</p>
+    </header>
+
+    <div class="overview">
+      <div class="card">
+        <h3>CO2 Reduction</h3>
+        <p id="co2-reduction">Calculating...</p>
+      </div>
+      <div class="card">
+        <h3>Energy Saved</h3>
+        <p id="energy-saved">Calculating...</p>
+      </div>
+      <div class="card">
+        <h3>Renewable Energy Usage</h3>
+        <p id="renewable-energy">Calculating...</p>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-container">
+        <h3>Energy Consumption vs Savings</h3>
+        <canvas id="energyChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <h3>CO2 Emissions by Source</h3>
+        <canvas id="co2Chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Example data for the dashboard
+    const co2Reduction = 1243; // in metric tons
+    const energySaved = 3200; // in MWh
+    const renewableEnergy = 68; // in percentage
+
+    // Populate data dynamically
+    document.getElementById('co2-reduction').innerText = ${co2Reduction} metric tons;
+    document.getElementById('energy-saved').innerText = ${energySaved} MWh;
+    document.getElementById('renewable-energy').innerText = ${renewableEnergy}%;
+
+    // Chart.js Data for Energy Consumption vs Savings
+    const energyData = {
+      labels: ['Consumption', 'Saved'],
+      datasets: [{
+        label: 'Energy (MWh)',
+        data: [5000, energySaved],
+        backgroundColor: ['#3498db', '#2ecc71'],
+        borderColor: ['#2980b9', '#27ae60'],
+        borderWidth: 1
+      }]
+    };
+
+    const energyConfig = {
+      type: 'bar',
+      data: energyData,
+      options: {
+        responsiv
